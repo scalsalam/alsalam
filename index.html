@@ -2,2015 +2,551 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة المدرسة الإعدادية</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>إعدادية السلام للبنين</title>
+    <!-- أيقونة الموقع (favicon) -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="shortcut icon" href="favicon.ico">
+    <!-- خط كوكل الشهير (Cairo) + Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        :root {
-            --primary: #2c3e50;
-            --secondary: #3498db;
-            --success: #27ae60;
-            --warning: #f39c12;
-            --danger: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #34495e;
-        }
-        
+        /* إعادة تعيين وإعدادات عامة */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            background-color: #f5f7fa;
-            color: #333;
-            line-height: 1.6;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        /* رأس الصفحة */
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--dark));
-            color: white;
-            padding: 15px 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .header-content {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(145deg, #f0f4fa 0%, #dae1ec 100%);
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
+            padding: 10px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-            font-size: 24px;
-            font-weight: bold;
-        }
-        
-        .logo i {
-            margin-left: 10px;
-            font-size: 28px;
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav ul li {
-            margin-left: 15px;
-        }
-        
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            padding: 8px 15px;
-            border-radius: 4px;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-        }
-        
-        nav ul li a i {
-            margin-left: 5px;
-        }
-        
-        nav ul li a:hover, nav ul li a.active {
-            background-color: rgba(255,255,255,0.2);
-            transform: translateY(-2px);
-        }
-        
-        /* الأقسام الرئيسية */
-        section {
-            background-color: white;
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
-        
-        section:hover {
-            transform: translateY(-5px);
-        }
-        
-        h2 {
-            color: var(--primary);
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid var(--light);
-            display: flex;
-            align-items: center;
-        }
-        
-        h2 i {
-            margin-left: 10px;
-        }
-        
-        /* إحصائيات لوحة التحكم */
-        .dashboard-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .stat-card {
-            background: linear-gradient(135deg, var(--secondary), var(--primary));
-            color: white;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .stat-card:hover {
-            transform: scale(1.05);
-        }
-        
-        .stat-card h3 {
-            font-size: 16px;
-            margin-bottom: 10px;
-            opacity: 0.9;
-        }
-        
-        .stat-card p {
-            font-size: 32px;
-            font-weight: bold;
-        }
-        
-        /* نماذج الإدخال */
-        .form-group {
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--dark);
-        }
-        
-        input, select, textarea {
+
+        /* البطاقة الرئيسية – تصميم زجاجي ناعم وكأنه تطبيق */
+        .app-card {
+            max-width: 480px;
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 16px;
-            transition: border 0.3s;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 48px 48px 32px 32px;
+            padding: 28px 20px 20px;
+            box-shadow: 0 25px 45px rgba(0, 20, 40, 0.20),
+                        0 6px 18px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
         }
-        
-        input:focus, select:focus, textarea:focus {
-            border-color: var(--secondary);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -20%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.10) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
         }
-        
-        button {
-            background-color: var(--secondary);
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
+
+        .app-card::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -15%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(30, 60, 114, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .header-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            padding: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: floatSoft 5s ease-in-out infinite;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.06) rotate(1deg);
+            animation-play-state: paused;
+        }
+
+        @keyframes floatSoft {
+            0% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.02); }
+            100% { transform: translateY(0px) scale(1); }
+        }
+
+        .school-title {
+            font-size: 2.1rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0b2a4e, #1f4b7a, #2b6a9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 0.5px;
+            text-shadow: 0 3px 12px rgba(0, 20, 40, 0.10);
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+            animation: glowPulse 3.5s ease-in-out infinite alternate;
+            line-height: 1.2;
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 4px rgba(30, 60, 114, 0.1), 0 0 12px rgba(30, 60, 114, 0.05); }
+            100% { text-shadow: 0 0 14px rgba(30, 60, 114, 0.25), 0 0 30px rgba(30, 60, 114, 0.10); }
+        }
+
+        .school-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #f7c948, #d4a125, #f7c948, transparent);
+            background-size: 200% 100%;
+            border-radius: 10px;
+            opacity: 0.5;
+            animation: lineMove 4s linear infinite;
+        }
+
+        @keyframes lineMove {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        .icon-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px 52px;
+            margin: 22px 0 2px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.30);
+            border-radius: 60px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: 700;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+            padding: 6px 12px;
+            border-radius: 40px;
+            background: transparent;
+            border: 1px solid transparent;
+            min-width: 60px;
+            flex: 0 1 auto;
+            -webkit-tap-highlight-color: rgba(255, 215, 0, 0.2);
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .icon-item i {
+            font-size: 2rem;
+            margin-bottom: 3px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+        }
+
+        .icon-item span {
+            font-size: 0.65rem;
+            opacity: 0.9;
+            letter-spacing: 0.2px;
+            font-weight: 700;
+        }
+
+        .icon-item.facebook i { color: #1877f2; }
+        .icon-item.results i { color: #e67e22; }
+        .icon-item.whatsapp i { color: #25d366; }
+        .icon-item.telegram i { color: #26a5e4; }
+
+        .icon-item:hover {
+            transform: translateY(-4px) scale(1.02);
+            background: rgba(255, 255, 255, 0.6);
+            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .icon-item:hover i {
+            transform: scale(1.15) rotate(3deg);
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.10));
+        }
+
+        .icon-item:active {
+            transform: scale(0.94);
+            transition: 0.05s;
+        }
+
+        .app-footer {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 18px;
+            font-size: 0.7rem;
+            color: #2c3e70;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .app-footer span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .app-footer i {
+            color: #f7c948;
+            font-size: 0.8rem;
+        }
+
+        .motto {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 0.7rem;
+            color: #1f3a5e;
+            opacity: 0.8;
+            margin: 8px 0 4px;
             font-weight: 600;
-            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .motto i {
+            color: #f7c948;
+            margin: 0 3px;
+        }
+
+        /* ============================================ */
+        /* قسم حقوق التصميم والبرمجة */
+        /* ============================================ */
+        .designer-credit {
+            width: 100%;
+            max-width: 480px;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .credit-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .credit-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #1e3c72;
+            font-weight: 400;
+        }
+
+        .credit-text strong {
+            color: #0b2a4e;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0b2a4e, #1f4b7a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .credit-separator {
+            color: #aaa;
+            font-weight: 300;
+        }
+
+        .designer-logo {
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            animation: designerPulse 2.5s ease-in-out infinite;
+            flex-shrink: 0;
         }
-        
-        button i {
-            margin-left: 8px;
+
+        .designer-logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(30, 60, 114, 0.15);
+            padding: 2px;
+            transition: all 0.4s ease;
+            object-fit: cover;
+            background: #fff;
         }
-        
-        button:hover {
-            background-color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
+        .designer-logo:hover .designer-logo-img {
+            transform: scale(1.12) rotate(8deg);
+            border-color: #f7c948;
+            box-shadow: 0 4px 15px rgba(247, 201, 72, 0.3);
         }
-        
-        button.btn-danger {
-            background-color: var(--danger);
+
+        @keyframes designerPulse {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.08); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.08); }
+            70% { transform: scale(1); }
         }
-        
-        button.btn-success {
-            background-color: var(--success);
-        }
-        
-        button.btn-warning {
-            background-color: var(--warning);
-        }
-        
-        /* الجداول */
-        .table-container {
-            overflow-x: auto;
-            margin-top: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        table, th, td {
-            border: 1px solid #e1e1e1;
-        }
-        
-        th, td {
-            padding: 15px;
-            text-align: right;
-        }
-        
-        th {
-            background-color: var(--light);
-            color: var(--dark);
-            font-weight: 600;
-        }
-        
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-        
-        tr:hover {
-            background-color: #f1f7fd;
-        }
-        
-        /* التنقل بين الأقسام */
-        .tabs {
-            display: flex;
-            margin-bottom: 25px;
-            border-bottom: 1px solid #ddd;
-            flex-wrap: wrap;
-        }
-        
-        .tab {
-            padding: 12px 25px;
-            cursor: pointer;
-            background-color: #f1f1f1;
-            border: 1px solid #ddd;
-            border-bottom: none;
-            border-radius: 6px 6px 0 0;
-            margin-left: 5px;
-            margin-bottom: -1px;
-            transition: all 0.3s;
-            font-weight: 600;
-        }
-        
-        .tab.active {
-            background-color: white;
-            border-bottom: 1px solid white;
-            color: var(--secondary);
-        }
-        
-        .tab:hover:not(.active) {
-            background-color: #e9e9e9;
-        }
-        
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.5s;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        .tab-content.active {
-            display: block;
-        }
-        
-        /* بطاقات المعلمين */
-        .teacher-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .teacher-card {
-            background: linear-gradient(135deg, #f5f7fa, #e4e8ed);
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: all 0.3s;
-            border-left: 4px solid var(--secondary);
-        }
-        
-        .teacher-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-        }
-        
-        .teacher-card h3 {
-            color: var(--primary);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .teacher-card h3 i {
-            margin-left: 10px;
-            color: var(--secondary);
-        }
-        
-        .teacher-card p {
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .teacher-card p i {
-            margin-left: 8px;
-            width: 20px;
-            color: var(--dark);
-        }
-        
-        .teacher-card-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        /* التقارير */
-        .report-section {
-            margin-bottom: 25px;
-            padding: 20px;
-            background-color: #f9f9f9;
-            border-radius: 8px;
-        }
-        
-        .report-actions {
-            display: flex;
-            gap: 15px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-        
-        /* التكيف مع الشاشات الصغيرة */
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
+
+        /* استجابة دقيقة للهواتف */
+        @media (max-width: 480px) {
+            .app-card {
+                padding: 20px 14px 18px;
+                border-radius: 36px 36px 28px 28px;
             }
-            
-            .logo {
-                margin-bottom: 10px;
+            .school-title {
+                font-size: 1.7rem;
             }
-            
-            nav ul {
-                margin-top: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
+            .logo-container {
+                width: 96px;
+                height: 96px;
+                padding: 6px;
             }
-            
-            nav ul li {
-                margin: 5px;
+            .icon-grid {
+                gap: 8px 42px;
+                padding: 12px 8px;
+                border-radius: 40px;
             }
-            
-            .tabs {
-                flex-direction: column;
+            .icon-item {
+                min-width: 50px;
+                padding: 4px 8px;
+                font-size: 0.7rem;
             }
-            
-            .tab {
-                margin-left: 0;
-                margin-bottom: 5px;
-                border-radius: 6px;
+            .icon-item i {
+                font-size: 1.7rem;
             }
-            
-            .report-actions {
-                flex-direction: column;
+            .icon-item span {
+                font-size: 0.6rem;
             }
-            
-            .teacher-card-actions {
-                flex-direction: column;
+            .motto {
+                font-size: 0.7rem;
+                gap: 6px;
+            }
+            .app-footer {
+                font-size: 0.6rem;
+                gap: 6px 12px;
+            }
+            .designer-credit {
+                padding: 8px 12px;
+                margin-top: 10px;
+            }
+            .credit-container {
+                font-size: 11px;
+                gap: 6px;
+            }
+            .designer-logo {
+                width: 30px;
+                height: 30px;
+            }
+            .designer-logo-img {
+                width: 26px;
+                height: 26px;
             }
         }
-        
-        /* رسائل التنبيه */
-        .alert {
-            padding: 15px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
+
+        @media (max-width: 380px) {
+            .app-card {
+                padding: 16px 10px 14px;
+                border-radius: 28px;
+            }
+            .school-title {
+                font-size: 1.4rem;
+            }
+            .logo-container {
+                width: 80px;
+                height: 80px;
+                padding: 4px;
+            }
+            .icon-item {
+                min-width: 44px;
+                padding: 3px 6px;
+            }
+            .icon-item i {
+                font-size: 1.5rem;
+            }
+            .designer-credit {
+                padding: 6px 10px;
+            }
+            .credit-container {
+                font-size: 10px;
+                gap: 4px;
+            }
+            .designer-logo {
+                width: 28px;
+                height: 28px;
+            }
+            .designer-logo-img {
+                width: 24px;
+                height: 24px;
+            }
         }
-        
-        .alert-success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+
+        @media (min-width: 600px) {
+            .app-card {
+                max-width: 460px;
+                padding: 32px 28px 24px;
+            }
+            .school-title {
+                font-size: 2.0rem;
+            }
+            .logo-container {
+                width: 130px;
+                height: 130px;
+            }
+            .designer-credit {
+                max-width: 460px;
+            }
         }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        
-        .alert i {
-            margin-left: 10px;
-            font-size: 20px;
-        }
-        
-        /* شريط التقدم */
-        .progress-bar {
-            height: 6px;
-            background-color: #e0e0e0;
-            border-radius: 3px;
-            overflow: hidden;
-            margin-top: 10px;
-        }
-        
-        .progress {
-            height: 100%;
-            background-color: var(--success);
-            width: 0%;
-            transition: width 0.5s;
-        }
-        
-        /* البحث والتصفية */
-        .search-filter {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .search-box {
-            flex: 1;
-            min-width: 250px;
-            position: relative;
-        }
-        
-        .search-box i {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #777;
-        }
-        
-        .search-box input {
-            padding-right: 15px;
-            padding-left: 45px;
+
+        html {
+            -webkit-tap-highlight-color: transparent;
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container header-content">
-            <div class="logo">
-                <i class="fas fa-school"></i>
-                <span>المدرسة الإعدادية النموذجية</span>
+    <div class="app-card">
+
+        <!-- رأس الصفحة: شعار + اسم المدرسة -->
+        <div class="header-section">
+            <div class="logo-container">
+                <img src="logo.png" alt="شعار إعدادية السلام للبنين" loading="lazy">
             </div>
-            <nav>
-                <ul>
-                    <li><a href="#" class="nav-link active" data-target="dashboard"><i class="fas fa-tachometer-alt"></i>لوحة التحكم</a></li>
-                    <li><a href="#" class="nav-link" data-target="classes"><i class="fas fa-chalkboard"></i>الصفوف والشعب</a></li>
-                    <li><a href="#" class="nav-link" data-target="students"><i class="fas fa-user-graduate"></i>الطلاب والدرجات</a></li>
-                    <li><a href="#" class="nav-link" data-target="teachers"><i class="fas fa-chalkboard-teacher"></i>المعلمين</a></li>
-                    <li><a href="#" class="nav-link" data-target="reports"><i class="fas fa-chart-bar"></i>التقارير</a></li>
-                </ul>
-            </nav>
+            <h1 class="school-title">إعدادية السلام للبنين</h1>
+            <div class="motto">
+                <span><i class="fas fa-star"></i>  الرؤيــة  <i class="fas fa-star"></i></span>
+            </div>
         </div>
-    </header>
+<div class="motto">
+                <span><i class=""></i>  الريادة في تقديم تعليم متميز يواكب التطورات الحديثة، ويُخرج جيلاً واعياً قادراً على بناء مستقبل مشرق للمجتمع والوطن، مع الحفاظ على القيم والأصالة.  <i class=""></i></span>
+            </div>
+        <div class="motto">
+                <span><i class="fas fa-star"></i>  الرسالــة  <i class="fas fa-star"></i></span>
+            </div>
+       <div class="motto">
+                <span><i class=""></i>  توفير بيئة تربوية محفزة للتعلم والإبداع، وتنمية مهارات الطلاب علمياً وثقافياً ، وبناء شخصية متكاملة قادرة على المنافسة محلياً على جميع الاصعدة. <i class=""></i></span>
+            </div>
+        </div>
+        <!-- شبكة الأيقونات (التواصل والخدمات) -->
+        <div class="icon-grid">
+            <a href="https://www.facebook.com/groups/297707044358423?locale=ar_AR" class="icon-item facebook" title="صفحة الفيس بوك">
+                <i class="fab fa-facebook"></i>
+                <span>فيسبوك</span>
+            </a>
+            <a href="home.html" class="icon-item results" title="نتائج الطلاب">
+                <i class="fas fa-graduation-cap"></i>
+                <span>النتائج</span>
+            </a>
+            <a href="#" class="icon-item whatsapp" title="واتساب">
+                <i class="fab fa-whatsapp"></i>
+                <span>واتساب</span>
+            </a>
+            <a href="#" class="icon-item telegram" title="التليجرام">
+                <i class="fab fa-telegram"></i>
+                <span>تليجرام</span>
+            </a>
+        </div>
 
-    <div class="container">
-        <!-- لوحة التحكم -->
-        <section id="dashboard" class="content-section active">
-            <h2><i class="fas fa-tachometer-alt"></i>لوحة التحكم</h2>
-            
-            <div id="dashboard-alert" class="alert alert-success" style="display: none;">
-                <i class="fas fa-check-circle"></i>
-                <span id="alert-message"></span>
-            </div>
-            
-            <div class="dashboard-stats">
-                <div class="stat-card">
-                    <h3>عدد الصفوف</h3>
-                    <p id="classes-count">0</p>
-                </div>
-                <div class="stat-card">
-                    <h3>عدد الطلاب</h3>
-                    <p id="students-count">0</p>
-                </div>
-                <div class="stat-card">
-                    <h3>عدد المعلمين</h3>
-                    <p id="teachers-count">0</p>
-                </div>
-                <div class="stat-card">
-                    <h3>متوسط الدرجات</h3>
-                    <p id="avg-grades">0%</p>
-                </div>
-            </div>
-            
-            <div class="progress-bar">
-                <div class="progress" id="data-progress"></div>
-            </div>
-            <p style="text-align: center; margin-top: 5px; font-size: 14px;" id="progress-text">جاري تحميل البيانات...</p>
-        </section>
+        <!-- تذييل التطبيق – معلومات إضافية -->
+        <div class="app-footer">
+            <span><i class="fas fa-phone-alt"></i>  +964 7800</span>
+            <span><i class="fas fa-envelope"></i>  info@alsalam.edu</span>
+            <span><i class="fas fa-map-pin"></i>  ذي قار – الناصرية</span>
+        </div>
 
-        <!-- قسم الصفوف والشعب -->
-        <section id="classes" class="content-section">
-            <h2><i class="fas fa-chalkboard"></i>إدارة الصفوف والشعب</h2>
-            
-            <div class="tabs">
-                <div class="tab active" data-tab="add-class">إضافة صف/شعبة</div>
-                <div class="tab" data-tab="view-classes">عرض الصفوف والشعب</div>
-            </div>
-            
-            <div id="add-class" class="tab-content active">
-                <form id="class-form">
-                    <div class="form-group">
-                        <label for="class-name">اسم الصف:</label>
-                        <input type="text" id="class-name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="class-grade">المستوى:</label>
-                        <select id="class-grade" required>
-                            <option value="">اختر المستوى</option>
-                            <option value="الصف السابع">الصف السابع</option>
-                            <option value="الصف الثامن">الصف الثامن</option>
-                            <option value="الصف التاسع">الصف التاسع</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="class-section">الشعبة:</label>
-                        <input type="text" id="class-section" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="class-teacher">المعلم المسؤول:</label>
-                        <select id="class-teacher">
-                            <option value="">اختر المعلم</option>
-                        </select>
-                    </div>
-                    <button type="submit"><i class="fas fa-plus"></i>إضافة الصف</button>
-                </form>
-            </div>
-            
-            <div id="view-classes" class="tab-content">
-                <div class="search-filter">
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="search-class" placeholder="ابحث عن صف...">
-                    </div>
-                </div>
-                
-                <div class="table-container">
-                    <table id="classes-table">
-                        <thead>
-                            <tr>
-                                <th>اسم الصف</th>
-                                <th>المستوى</th>
-                                <th>الشعبة</th>
-                                <th>المعلم المسؤول</th>
-                                <th>عدد الطلاب</th>
-                                <th>الإجراءات</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- سيتم ملء هذا الجدول ديناميكيًا -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
 
-        <!-- قسم الطلاب والدرجات -->
-        <section id="students" class="content-section">
-            <h2><i class="fas fa-user-graduate"></i>إدارة الطلاب والدرجات</h2>
-            
-            <div class="tabs">
-                <div class="tab active" data-tab="add-student">إضافة طالب</div>
-                <div class="tab" data-tab="view-students">عرض الطلاب</div>
-                <div class="tab" data-tab="manage-grades">إدارة الدرجات</div>
-            </div>
-            
-            <div id="add-student" class="tab-content active">
-                <form id="student-form">
-                    <div class="form-group">
-                        <label for="student-name">اسم الطالب:</label>
-                        <input type="text" id="student-name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="student-id">رقم الطالب:</label>
-                        <input type="text" id="student-id" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="student-class">الصف:</label>
-                        <select id="student-class" required>
-                            <option value="">اختر الصف</option>
-                        </select>
-                    </div>
-                    <button type="submit"><i class="fas fa-user-plus"></i>إضافة الطالب</button>
-                </form>
-            </div>
-            
-            <div id="view-students" class="tab-content">
-                <div class="search-filter">
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="search-student" placeholder="ابحث عن طالب...">
-                    </div>
-                    <div class="form-group" style="min-width: 200px;">
-                        <select id="filter-class">
-                            <option value="">جميع الصفوف</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <div class="table-container">
-                    <table id="students-table">
-                        <thead>
-                            <tr>
-                                <th>رقم الطالب</th>
-                                <th>اسم الطالب</th>
-                                <th>الصف</th>
-                                <th>الإجراءات</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- سيتم ملء هذا الجدول ديناميكيًا -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-            
-            <div id="manage-grades" class="tab-content">
-                <div class="form-group">
-                    <label for="grade-class">اختر الصف:</label>
-                    <select id="grade-class">
-                        <option value="">اختر الصف</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="grade-subject">المادة:</label>
-                    <select id="grade-subject">
-                        <option value="">اختر المادة</option>
-                        <option value="اللغة العربية">اللغة العربية</option>
-                        <option value="الرياضيات">الرياضيات</option>
-                        <option value="العلوم">العلوم</option>
-                        <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
-                        <option value="التربية الإسلامية">التربية الإسلامية</option>
-                        <option value="الاجتماعيات">الاجتماعيات</option>
-                    </select>
-                </div>
-                <div id="grades-container">
-                    <!-- سيتم إنشاء حقول إدخال الدرجات ديناميكيًا -->
-                </div>
-                <button id="save-grades" style="margin-top: 15px;"><i class="fas fa-save"></i>حفظ الدرجات</button>
-            </div>
-        </section>
-
-        <!-- قسم المعلمين -->
-        <section id="teachers" class="content-section">
-            <h2><i class="fas fa-chalkboard-teacher"></i>إدارة المعلمين</h2>
-            
-            <div class="tabs">
-                <div class="tab active" data-tab="add-teacher">إضافة معلم</div>
-                <div class="tab" data-tab="view-teachers">عرض المعلمين</div>
-            </div>
-            
-            <div id="add-teacher" class="tab-content active">
-                <form id="teacher-form">
-                    <div class="form-group">
-                        <label for="teacher-name">اسم المعلم:</label>
-                        <input type="text" id="teacher-name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="teacher-id">رقم المعلم:</label>
-                        <input type="text" id="teacher-id" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="teacher-subject">التخصص:</label>
-                        <select id="teacher-subject" required>
-                            <option value="">اختر التخصص</option>
-                            <option value="اللغة العربية">اللغة العربية</option>
-                            <option value="الرياضيات">الرياضيات</option>
-                            <option value="العلوم">العلوم</option>
-                            <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
-                            <option value="التربية الإسلامية">التربية الإسلامية</option>
-                            <option value="الاجتماعيات">الاجتماعيات</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="teacher-phone">رقم الهاتف:</label>
-                        <input type="text" id="teacher-phone">
-                    </div>
-                    <div class="form-group">
-                        <label for="teacher-email">البريد الإلكتروني:</label>
-                        <input type="email" id="teacher-email">
-                    </div>
-                    <button type="submit"><i class="fas fa-user-plus"></i>إضافة المعلم</button>
-                </form>
-            </div>
-            
-            <div id="view-teachers" class="tab-content">
-                <div class="search-filter">
-                    <div class="search-box">
-                        <i class="fas fa-search"></i>
-                        <input type="text" id="search-teacher" placeholder="ابحث عن معلم...">
-                    </div>
-                </div>
-                
-                <div class="teacher-cards" id="teachers-container">
-                    <!-- سيتم ملء بطاقات المعلمين ديناميكيًا -->
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم التقارير -->
-        <section id="reports" class="content-section">
-            <h2><i class="fas fa-chart-bar"></i>التقارير والإحصائيات</h2>
-            
-            <div class="report-section">
-                <h3><i class="fas fa-user-graduate"></i> تقارير الطلاب</h3>
-                <div class="form-group">
-                    <label for="report-student-class">اختر الصف:</label>
-                    <select id="report-student-class">
-                        <option value="">جميع الصفوف</option>
-                    </select>
-                </div>
-                <div class="report-actions">
-                    <button id="generate-student-list"><i class="fas fa-list"></i>تقرير قائمة الطلاب</button>
-                    <button id="generate-grades-report"><i class="fas fa-chart-line"></i>تقرير الدرجات</button>
-                    <button id="export-students"><i class="fas fa-file-export"></i>تصدير بيانات الطلاب</button>
-                </div>
-            </div>
-            
-            <div class="report-section">
-                <h3><i class="fas fa-chalkboard-teacher"></i> تقارير المعلمين</h3>
-                <div class="form-group">
-                    <label for="report-teacher">اختر المعلم:</label>
-                    <select id="report-teacher">
-                        <option value="">جميع المعلمين</option>
-                    </select>
-                </div>
-                <div class="report-actions">
-                    <button id="generate-teacher-report"><i class="fas fa-users"></i>تقرير المعلمين</button>
-                </div>
-            </div>
-            
-            <div class="report-section">
-                <h3><i class="fas fa-chalkboard"></i> تقارير الصفوف</h3>
-                <div class="report-actions">
-                    <button id="generate-classes-report"><i class="fas fa-school"></i>تقرير الصفوف</button>
-                    <button id="backup-data"><i class="fas fa-database"></i>نسخ احتياطي للبيانات</button>
-                </div>
-            </div>
-            
-            <div id="report-output" style="margin-top: 20px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; display: none;">
-                <!-- سيتم عرض التقارير هنا -->
-            </div>
-        </section>
+    <!-- ============================================ -->
+    <!-- قسم حقوق التصميم والبرمجة -->
+    <!-- ============================================ -->
+    <div class="designer-credit">
+        <div class="credit-container">
+            <a href="https://nizar.site.je/" target="_blank" class="designer-logo" title="برمجة وتطوير بواسطة الرقيم للأنظمة الرقمية">
+                <img src="D.png" alt="شعار المصمم" class="designer-logo-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%230b2a4e%22/%3E%3Ctext x=%2216%22 y=%2222%22 text-anchor=%22middle%22 fill=%22%23f7c948%22 font-size=%2220%22 font-weight=%22bold%22 font-family=%22Arial%22%3ED%3C/text%3E%3C/svg%3E'">
+            </a>
+            <span class="credit-separator">|</span>
+            <span class="credit-text">
+                برمجة وتطوير <strong>الرقيم للأنظمة الرقمية</strong>
+            </span>
+        </div>
     </div>
-
-    <script>
-        // قاعدة البيانات باستخدام IndexedDB
-        const DB_NAME = 'SchoolManagementDB';
-        const DB_VERSION = 1;
-        let db;
-
-        // أسماء المخازن في قاعدة البيانات
-        const STORES = {
-            CLASSES: 'classes',
-            STUDENTS: 'students',
-            TEACHERS: 'teachers',
-            GRADES: 'grades'
-        };
-
-        // تهيئة قاعدة البيانات
-        function initDB() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open(DB_NAME, DB_VERSION);
-                
-                request.onerror = () => {
-                    console.error('فشل في فتح قاعدة البيانات');
-                    reject('فشل في فتح قاعدة البيانات');
-                };
-                
-                request.onsuccess = (event) => {
-                    db = event.target.result;
-                    console.log('تم فتح قاعدة البيانات بنجاح');
-                    resolve(db);
-                };
-                
-                request.onupgradeneeded = (event) => {
-                    const db = event.target.result;
-                    
-                    // إنشاء مخزن الصفوف إذا لم يكن موجوداً
-                    if (!db.objectStoreNames.contains(STORES.CLASSES)) {
-                        const classesStore = db.createObjectStore(STORES.CLASSES, { keyPath: 'id', autoIncrement: true });
-                        classesStore.createIndex('name', 'name', { unique: false });
-                    }
-                    
-                    // إنشاء مخزن الطلاب إذا لم يكن موجوداً
-                    if (!db.objectStoreNames.contains(STORES.STUDENTS)) {
-                        const studentsStore = db.createObjectStore(STORES.STUDENTS, { keyPath: 'id', autoIncrement: true });
-                        studentsStore.createIndex('studentId', 'studentId', { unique: true });
-                        studentsStore.createIndex('classId', 'classId', { unique: false });
-                    }
-                    
-                    // إنشاء مخزن المعلمين إذا لم يكن موجوداً
-                    if (!db.objectStoreNames.contains(STORES.TEACHERS)) {
-                        const teachersStore = db.createObjectStore(STORES.TEACHERS, { keyPath: 'id', autoIncrement: true });
-                        teachersStore.createIndex('teacherId', 'teacherId', { unique: true });
-                    }
-                    
-                    // إنشاء مخزن الدرجات إذا لم يكن موجوداً
-                    if (!db.objectStoreNames.contains(STORES.GRADES)) {
-                        const gradesStore = db.createObjectStore(STORES.GRADES, { keyPath: 'id', autoIncrement: true });
-                        gradesStore.createIndex('studentId', 'studentId', { unique: false });
-                        gradesStore.createIndex('subject', 'subject', { unique: false });
-                    }
-                };
-            });
-        }
-
-        // إضافة بيانات إلى المخزن
-        function addData(storeName, data) {
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction([storeName], 'readwrite');
-                const store = transaction.objectStore(storeName);
-                const request = store.add(data);
-                
-                request.onsuccess = () => {
-                    resolve(request.result);
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // الحصول على جميع البيانات من مخزن
-        function getAllData(storeName) {
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction([storeName], 'readonly');
-                const store = transaction.objectStore(storeName);
-                const request = store.getAll();
-                
-                request.onsuccess = () => {
-                    resolve(request.result);
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // تحديث بيانات في المخزن
-        function updateData(storeName, id, data) {
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction([storeName], 'readwrite');
-                const store = transaction.objectStore(storeName);
-                const request = store.put({ ...data, id });
-                
-                request.onsuccess = () => {
-                    resolve(request.result);
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // حذف بيانات من المخزن
-        function deleteData(storeName, id) {
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction([storeName], 'readwrite');
-                const store = transaction.objectStore(storeName);
-                const request = store.delete(id);
-                
-                request.onsuccess = () => {
-                    resolve();
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // الحصول على بيانات محددة بالمعرف
-        function getDataById(storeName, id) {
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction([storeName], 'readonly');
-                const store = transaction.objectStore(storeName);
-                const request = store.get(id);
-                
-                request.onsuccess = () => {
-                    resolve(request.result);
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // الحصول على الطلاب حسب الصف
-        function getStudentsByClass(classId) {
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction([STORES.STUDENTS], 'readonly');
-                const store = transaction.objectStore(STORES.STUDENTS);
-                const index = store.index('classId');
-                const request = index.getAll(classId);
-                
-                request.onsuccess = () => {
-                    resolve(request.result);
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // الحصول على درجات الطالب
-        function getStudentGrades(studentId) {
-            return new Promise((resolve, reject) => {
-                const transaction = db.transaction([STORES.GRADES], 'readonly');
-                const store = transaction.objectStore(STORES.GRADES);
-                const index = store.index('studentId');
-                const request = index.getAll(studentId);
-                
-                request.onsuccess = () => {
-                    resolve(request.result);
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // حفظ الدرجات
-        function saveGrades(studentId, subject, grade) {
-            return new Promise((resolve, reject) => {
-                // أولاً، تحقق مما إذا كانت هناك درجة موجودة لهذا الطالب في هذا المادة
-                const transaction = db.transaction([STORES.GRADES], 'readonly');
-                const store = transaction.objectStore(STORES.GRADES);
-                const index = store.index('studentId');
-                const request = index.openCursor(IDBKeyRange.only(studentId));
-                
-                let existingGradeId = null;
-                
-                request.onsuccess = (event) => {
-                    const cursor = event.target.result;
-                    if (cursor) {
-                        if (cursor.value.subject === subject) {
-                            existingGradeId = cursor.value.id;
-                        }
-                        cursor.continue();
-                    } else {
-                        // بعد الانتهاء من البحث، قم بإضافة أو تحديث الدرجة
-                        const gradeData = {
-                            studentId: studentId,
-                            subject: subject,
-                            grade: grade
-                        };
-                        
-                        if (existingGradeId) {
-                            // تحديث الدرجة الموجودة
-                            updateData(STORES.GRADES, existingGradeId, gradeData)
-                                .then(resolve)
-                                .catch(reject);
-                        } else {
-                            // إضافة درجة جديدة
-                            addData(STORES.GRADES, gradeData)
-                                .then(resolve)
-                                .catch(reject);
-                        }
-                    }
-                };
-                
-                request.onerror = () => {
-                    reject(request.error);
-                };
-            });
-        }
-
-        // عرض رسالة تنبيه
-        function showAlert(message, type = 'success') {
-            const alert = document.getElementById('dashboard-alert');
-            const alertMessage = document.getElementById('alert-message');
-            
-            alertMessage.textContent = message;
-            alert.className = `alert alert-${type}`;
-            alert.style.display = 'flex';
-            
-            setTimeout(() => {
-                alert.style.display = 'none';
-            }, 5000);
-        }
-
-        // تحديث شريط التقدم
-        function updateProgress(percent, text) {
-            const progressBar = document.getElementById('data-progress');
-            const progressText = document.getElementById('progress-text');
-            
-            progressBar.style.width = `${percent}%`;
-            progressText.textContent = text;
-        }
-
-        // تهيئة التطبيق
-        document.addEventListener('DOMContentLoaded', async () => {
-            try {
-                updateProgress(10, 'جاري تهيئة قاعدة البيانات...');
-                await initDB();
-                
-                updateProgress(30, 'جاري تحميل البيانات...');
-                await loadInitialData();
-                
-                updateProgress(100, 'تم تحميل البيانات بنجاح!');
-                setTimeout(() => {
-                    document.getElementById('data-progress').style.display = 'none';
-                    document.getElementById('progress-text').style.display = 'none';
-                }, 2000);
-                
-                setupEventListeners();
-                showAlert('تم تحميل النظام بنجاح!', 'success');
-                
-            } catch (error) {
-                console.error('خطأ في تهيئة التطبيق:', error);
-                showAlert('حدث خطأ في تحميل النظام', 'danger');
-            }
-        });
-
-        // تحميل البيانات الأولية
-        async function loadInitialData() {
-            await updateClassesTable();
-            await updateStudentsTable();
-            await updateTeachersCards();
-            await updateClassSelects();
-            await updateTeacherSelects();
-            await updateDashboardStats();
-        }
-
-        // إعداد مستمعي الأحداث
-        function setupEventListeners() {
-            // التنقل بين الأقسام الرئيسية
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const target = link.getAttribute('data-target');
-                    
-                    // تحديث الروابط النشطة
-                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                    link.classList.add('active');
-                    
-                    // إظهار القسم المطلوب
-                    document.querySelectorAll('.content-section').forEach(section => {
-                        section.classList.remove('active');
-                    });
-                    document.getElementById(target).classList.add('active');
-                });
-            });
-
-            // التنقل بين التبويبات داخل الأقسام
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.addEventListener('click', async () => {
-                    const tabId = tab.getAttribute('data-tab');
-                    
-                    // تحديث التبويبات النشطة
-                    tab.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                    tab.classList.add('active');
-                    
-                    // إظهار محتوى التبويب المطلوب
-                    tab.parentElement.nextElementSibling.querySelectorAll('.tab-content').forEach(content => {
-                        content.classList.remove('active');
-                    });
-                    document.getElementById(tabId).classList.add('active');
-                    
-                    // إذا كان التبويب هو عرض الصفوف، قم بتحديث الجدول
-                    if (tabId === 'view-classes') {
-                        await updateClassesTable();
-                    }
-                    
-                    // إذا كان التبويب هو عرض الطلاب، قم بتحديث الجدول
-                    if (tabId === 'view-students') {
-                        await updateStudentsTable();
-                    }
-                    
-                    // إذا كان التبويب هو عرض المعلمين، قم بتحديث البطاقات
-                    if (tabId === 'view-teachers') {
-                        await updateTeachersCards();
-                    }
-                });
-            });
-
-            // إضافة صف جديد
-            document.getElementById('class-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                
-                const className = document.getElementById('class-name').value;
-                const classGrade = document.getElementById('class-grade').value;
-                const classSection = document.getElementById('class-section').value;
-                const classTeacher = document.getElementById('class-teacher').value;
-                
-                const newClass = {
-                    name: className,
-                    grade: classGrade,
-                    section: classSection,
-                    teacher: classTeacher
-                };
-                
-                try {
-                    await addData(STORES.CLASSES, newClass);
-                    await updateClassesTable();
-                    await updateClassSelects();
-                    await updateDashboardStats();
-                    
-                    // إعادة تعيين النموذج
-                    document.getElementById('class-form').reset();
-                    
-                    showAlert('تم إضافة الصف بنجاح!');
-                } catch (error) {
-                    console.error('خطأ في إضافة الصف:', error);
-                    showAlert('حدث خطأ في إضافة الصف', 'danger');
-                }
-            });
-
-            // إضافة طالب جديد
-            document.getElementById('student-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                
-                const studentName = document.getElementById('student-name').value;
-                const studentId = document.getElementById('student-id').value;
-                const studentClass = document.getElementById('student-class').value;
-                
-                const newStudent = {
-                    name: studentName,
-                    studentId: studentId,
-                    classId: parseInt(studentClass)
-                };
-                
-                try {
-                    await addData(STORES.STUDENTS, newStudent);
-                    await updateStudentsTable();
-                    await updateDashboardStats();
-                    
-                    // إعادة تعيين النموذج
-                    document.getElementById('student-form').reset();
-                    
-                    showAlert('تم إضافة الطالب بنجاح!');
-                } catch (error) {
-                    console.error('خطأ في إضافة الطالب:', error);
-                    showAlert('حدث خطأ في إضافة الطالب', 'danger');
-                }
-            });
-
-            // إضافة معلم جديد
-            document.getElementById('teacher-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                
-                const teacherName = document.getElementById('teacher-name').value;
-                const teacherId = document.getElementById('teacher-id').value;
-                const teacherSubject = document.getElementById('teacher-subject').value;
-                const teacherPhone = document.getElementById('teacher-phone').value;
-                const teacherEmail = document.getElementById('teacher-email').value;
-                
-                const newTeacher = {
-                    name: teacherName,
-                    teacherId: teacherId,
-                    subject: teacherSubject,
-                    phone: teacherPhone,
-                    email: teacherEmail
-                };
-                
-                try {
-                    await addData(STORES.TEACHERS, newTeacher);
-                    await updateTeachersCards();
-                    await updateTeacherSelects();
-                    await updateDashboardStats();
-                    
-                    // إعادة تعيين النموذج
-                    document.getElementById('teacher-form').reset();
-                    
-                    showAlert('تم إضافة المعلم بنجاح!');
-                } catch (error) {
-                    console.error('خطأ في إضافة المعلم:', error);
-                    showAlert('حدث خطأ في إضافة المعلم', 'danger');
-                }
-            });
-
-            // البحث في الصفوف
-            document.getElementById('search-class').addEventListener('input', async (e) => {
-                await updateClassesTable(e.target.value);
-            });
-
-            // البحث في الطلاب
-            document.getElementById('search-student').addEventListener('input', async (e) => {
-                await updateStudentsTable(null, e.target.value);
-            });
-
-            // البحث في المعلمين
-            document.getElementById('search-teacher').addEventListener('input', async (e) => {
-                await updateTeachersCards(e.target.value);
-            });
-
-            // التصفية حسب الصف في جدول الطلاب
-            document.getElementById('filter-class').addEventListener('change', async (e) => {
-                await updateStudentsTable(e.target.value);
-            });
-
-            // إدارة الدرجات
-            document.getElementById('grade-class').addEventListener('change', async function() {
-                const classId = this.value;
-                const subject = document.getElementById('grade-subject').value;
-                
-                if (classId && subject) {
-                    await loadGradesForClass(classId, subject);
-                }
-            });
-            
-            document.getElementById('grade-subject').addEventListener('change', async function() {
-                const classId = document.getElementById('grade-class').value;
-                const subject = this.value;
-                
-                if (classId && subject) {
-                    await loadGradesForClass(classId, subject);
-                }
-            });
-            
-            document.getElementById('save-grades').addEventListener('click', async function() {
-                const classId = document.getElementById('grade-class').value;
-                const subject = document.getElementById('grade-subject').value;
-                
-                if (!classId || !subject) {
-                    showAlert('يرجى اختيار الصف والمادة أولاً', 'danger');
-                    return;
-                }
-                
-                try {
-                    const classStudents = await getStudentsByClass(parseInt(classId));
-                    
-                    for (const student of classStudents) {
-                        const gradeInput = document.getElementById(`grade-${student.id}`);
-                        const gradeValue = gradeInput.value;
-                        
-                        if (gradeValue) {
-                            await saveGrades(student.id, subject, parseFloat(gradeValue));
-                        }
-                    }
-                    
-                    showAlert('تم حفظ الدرجات بنجاح!');
-                } catch (error) {
-                    console.error('خطأ في حفظ الدرجات:', error);
-                    showAlert('حدث خطأ في حفظ الدرجات', 'danger');
-                }
-            });
-
-            // توليد التقارير
-            document.getElementById('generate-student-list').addEventListener('click', generateStudentListReport);
-            document.getElementById('generate-grades-report').addEventListener('click', generateGradesReport);
-            document.getElementById('generate-teacher-report').addEventListener('click', generateTeacherReport);
-            document.getElementById('generate-classes-report').addEventListener('click', generateClassesReport);
-            document.getElementById('export-students').addEventListener('click', exportStudentsData);
-            document.getElementById('backup-data').addEventListener('click', backupData);
-        }
-
-        // تحديث جدول الصفوف
-        async function updateClassesTable(searchTerm = '') {
-            try {
-                const classes = await getAllData(STORES.CLASSES);
-                const tableBody = document.querySelector('#classes-table tbody');
-                tableBody.innerHTML = '';
-                
-                let filteredClasses = classes;
-                if (searchTerm) {
-                    filteredClasses = classes.filter(classItem => 
-                        classItem.name.includes(searchTerm) || 
-                        classItem.grade.includes(searchTerm) ||
-                        classItem.section.includes(searchTerm)
-                    );
-                }
-                
-                for (const classItem of filteredClasses) {
-                    const students = await getStudentsByClass(classItem.id);
-                    
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td>${classItem.name}</td>
-                        <td>${classItem.grade}</td>
-                        <td>${classItem.section}</td>
-                        <td>${classItem.teacher}</td>
-                        <td>${students.length}</td>
-                        <td>
-                            <button onclick="editClass(${classItem.id})" class="btn-warning"><i class="fas fa-edit"></i>تعديل</button>
-                            <button onclick="deleteClass(${classItem.id})" class="btn-danger"><i class="fas fa-trash"></i>حذف</button>
-                        </td>
-                    `;
-                    tableBody.appendChild(row);
-                }
-            } catch (error) {
-                console.error('خطأ في تحديث جدول الصفوف:', error);
-            }
-        }
-
-        // تحديث جدول الطلاب
-        async function updateStudentsTable(classFilter = '', searchTerm = '') {
-            try {
-                const students = await getAllData(STORES.STUDENTS);
-                const classes = await getAllData(STORES.CLASSES);
-                const tableBody = document.querySelector('#students-table tbody');
-                tableBody.innerHTML = '';
-                
-                let filteredStudents = students;
-                
-                // التصفية حسب الصف
-                if (classFilter) {
-                    filteredStudents = filteredStudents.filter(student => student.classId == classFilter);
-                }
-                
-                // البحث بالاسم أو الرقم
-                if (searchTerm) {
-                    filteredStudents = filteredStudents.filter(student => 
-                        student.name.includes(searchTerm) || 
-                        student.studentId.includes(searchTerm)
-                    );
-                }
-                
-                for (const student of filteredStudents) {
-                    const studentClass = classes.find(c => c.id === student.classId);
-                    const className = studentClass ? `${studentClass.grade} - ${studentClass.section}` : 'غير محدد';
-                    
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td>${student.studentId}</td>
-                        <td>${student.name}</td>
-                        <td>${className}</td>
-                        <td>
-                            <button onclick="editStudent(${student.id})" class="btn-warning"><i class="fas fa-edit"></i>تعديل</button>
-                            <button onclick="deleteStudent(${student.id})" class="btn-danger"><i class="fas fa-trash"></i>حذف</button>
-                        </td>
-                    `;
-                    tableBody.appendChild(row);
-                }
-            } catch (error) {
-                console.error('خطأ في تحديث جدول الطلاب:', error);
-            }
-        }
-
-        // تحديث بطاقات المعلمين
-        async function updateTeachersCards(searchTerm = '') {
-            try {
-                const teachers = await getAllData(STORES.TEACHERS);
-                const container = document.getElementById('teachers-container');
-                container.innerHTML = '';
-                
-                let filteredTeachers = teachers;
-                if (searchTerm) {
-                    filteredTeachers = teachers.filter(teacher => 
-                        teacher.name.includes(searchTerm) || 
-                        teacher.teacherId.includes(searchTerm) ||
-                        teacher.subject.includes(searchTerm)
-                    );
-                }
-                
-                for (const teacher of filteredTeachers) {
-                    const card = document.createElement('div');
-                    card.className = 'teacher-card';
-                    card.innerHTML = `
-                        <h3><i class="fas fa-user-tie"></i>${teacher.name}</h3>
-                        <p><i class="fas fa-id-card"></i><strong>رقم المعلم:</strong> ${teacher.teacherId}</p>
-                        <p><i class="fas fa-book"></i><strong>التخصص:</strong> ${teacher.subject}</p>
-                        <p><i class="fas fa-phone"></i><strong>الهاتف:</strong> ${teacher.phone || 'غير متوفر'}</p>
-                        <p><i class="fas fa-envelope"></i><strong>البريد الإلكتروني:</strong> ${teacher.email || 'غير متوفر'}</p>
-                        <div class="teacher-card-actions">
-                            <button onclick="editTeacher(${teacher.id})" class="btn-warning"><i class="fas fa-edit"></i>تعديل</button>
-                            <button onclick="deleteTeacher(${teacher.id})" class="btn-danger"><i class="fas fa-trash"></i>حذف</button>
-                        </div>
-                    `;
-                    container.appendChild(card);
-                }
-            } catch (error) {
-                console.error('خطأ في تحديث بطاقات المعلمين:', error);
-            }
-        }
-
-        // تحديث القوائم المنسدلة للصفوف
-        async function updateClassSelects() {
-            try {
-                const classes = await getAllData(STORES.CLASSES);
-                const classSelects = [
-                    document.getElementById('student-class'),
-                    document.getElementById('grade-class'),
-                    document.getElementById('filter-class'),
-                    document.getElementById('report-student-class')
-                ];
-                
-                classSelects.forEach(select => {
-                    if (select) {
-                        // حفظ القيمة المحددة حالياً
-                        const currentValue = select.value;
-                        
-                        // مسح الخيارات الحالية (مع الحفاظ على الخيار الأول)
-                        while (select.options.length > 1) {
-                            select.remove(1);
-                        }
-                        
-                        // إضافة الخيارات الجديدة
-                        classes.forEach(classItem => {
-                            const option = document.createElement('option');
-                            option.value = classItem.id;
-                            option.textContent = `${classItem.grade} - ${classItem.section}`;
-                            select.appendChild(option);
-                        });
-                        
-                        // استعادة القيمة المحددة إذا كانت لا تزال موجودة
-                        if (currentValue && Array.from(select.options).some(opt => opt.value === currentValue)) {
-                            select.value = currentValue;
-                        }
-                    }
-                });
-            } catch (error) {
-                console.error('خطأ في تحديث قوائم الصفوف:', error);
-            }
-        }
-
-        // تحديث القوائم المنسدلة للمعلمين
-        async function updateTeacherSelects() {
-            try {
-                const teachers = await getAllData(STORES.TEACHERS);
-                const teacherSelects = [
-                    document.getElementById('class-teacher'),
-                    document.getElementById('report-teacher')
-                ];
-                
-                teacherSelects.forEach(select => {
-                    if (select) {
-                        // حفظ القيمة المحددة حالياً
-                        const currentValue = select.value;
-                        
-                        // مسح الخيارات الحالية (مع الحفاظ على الخيار الأول)
-                        while (select.options.length > 1) {
-                            select.remove(1);
-                        }
-                        
-                        // إضافة الخيارات الجديدة
-                        teachers.forEach(teacher => {
-                            const option = document.createElement('option');
-                            option.value = teacher.name;
-                            option.textContent = teacher.name;
-                            select.appendChild(option);
-                        });
-                        
-                        // استعادة القيمة المحددة إذا كانت لا تزال موجودة
-                        if (currentValue && Array.from(select.options).some(opt => opt.value === currentValue)) {
-                            select.value = currentValue;
-                        }
-                    }
-                });
-            } catch (error) {
-                console.error('خطأ في تحديث قوائم المعلمين:', error);
-            }
-        }
-
-        // تحديث إحصائيات لوحة التحكم
-        async function updateDashboardStats() {
-            try {
-                const classes = await getAllData(STORES.CLASSES);
-                const students = await getAllData(STORES.STUDENTS);
-                const teachers = await getAllData(STORES.TEACHERS);
-                const grades = await getAllData(STORES.GRADES);
-                
-                document.getElementById('classes-count').textContent = classes.length;
-                document.getElementById('students-count').textContent = students.length;
-                document.getElementById('teachers-count').textContent = teachers.length;
-                
-                // حساب متوسط الدرجات
-                if (grades.length > 0) {
-                    const total = grades.reduce((sum, grade) => sum + grade.grade, 0);
-                    const average = (total / grades.length).toFixed(1);
-                    document.getElementById('avg-grades').textContent = `${average}%`;
-                } else {
-                    document.getElementById('avg-grades').textContent = '0%';
-                }
-            } catch (error) {
-                console.error('خطأ في تحديث إحصائيات لوحة التحكم:', error);
-            }
-        }
-
-        // تحميل الدرجات للصف
-        async function loadGradesForClass(classId, subject) {
-            try {
-                const container = document.getElementById('grades-container');
-                container.innerHTML = '';
-                
-                const classStudents = await getStudentsByClass(parseInt(classId));
-                
-                if (classStudents.length === 0) {
-                    container.innerHTML = '<p>لا يوجد طلاب في هذا الصف</p>';
-                    return;
-                }
-                
-                for (const student of classStudents) {
-                    const studentGrades = await getStudentGrades(student.id);
-                    const gradeForSubject = studentGrades.find(g => g.subject === subject);
-                    const gradeValue = gradeForSubject ? gradeForSubject.grade : '';
-                    
-                    const gradeDiv = document.createElement('div');
-                    gradeDiv.className = 'form-group';
-                    gradeDiv.innerHTML = `
-                        <label for="grade-${student.id}">${student.name}:</label>
-                        <input type="number" min="0" max="100" id="grade-${student.id}" value="${gradeValue}" placeholder="أدخل الدرجة">
-                    `;
-                    container.appendChild(gradeDiv);
-                }
-            } catch (error) {
-                console.error('خطأ في تحميل الدرجات:', error);
-                showAlert('حدث خطأ في تحميل الدرجات', 'danger');
-            }
-        }
-
-        // حذف صف
-        async function deleteClass(classId) {
-            if (confirm('هل أنت متأكد من حذف هذا الصف؟ سيتم حذف جميع الطلاب المرتبطين به.')) {
-                try {
-                    // حذف الصف
-                    await deleteData(STORES.CLASSES, classId);
-                    
-                    // حذف الطلاب المرتبطين بهذا الصف
-                    const students = await getStudentsByClass(classId);
-                    for (const student of students) {
-                        await deleteData(STORES.STUDENTS, student.id);
-                    }
-                    
-                    await updateClassesTable();
-                    await updateClassSelects();
-                    await updateStudentsTable();
-                    await updateDashboardStats();
-                    
-                    showAlert('تم حذف الصف والطلاب المرتبطين به بنجاح!');
-                } catch (error) {
-                    console.error('خطأ في حذف الصف:', error);
-                    showAlert('حدث خطأ في حذف الصف', 'danger');
-                }
-            }
-        }
-
-        // حذف طالب
-        async function deleteStudent(studentId) {
-            if (confirm('هل أنت متأكد من حذف هذا الطالب؟')) {
-                try {
-                    await deleteData(STORES.STUDENTS, studentId);
-                    await updateStudentsTable();
-                    await updateDashboardStats();
-                    
-                    showAlert('تم حذف الطالب بنجاح!');
-                } catch (error) {
-                    console.error('خطأ في حذف الطالب:', error);
-                    showAlert('حدث خطأ في حذف الطالب', 'danger');
-                }
-            }
-        }
-
-        // حذف معلم
-        async function deleteTeacher(teacherId) {
-            if (confirm('هل أنت متأكد من حذف هذا المعلم؟')) {
-                try {
-                    await deleteData(STORES.TEACHERS, teacherId);
-                    await updateTeachersCards();
-                    await updateTeacherSelects();
-                    await updateDashboardStats();
-                    
-                    showAlert('تم حذف المعلم بنجاح!');
-                } catch (error) {
-                    console.error('خطأ في حذف المعلم:', error);
-                    showAlert('حدث خطأ في حذف المعلم', 'danger');
-                }
-            }
-        }
-
-        // توليد تقرير قائمة الطلاب
-        async function generateStudentListReport() {
-            try {
-                const selectedClass = document.getElementById('report-student-class').value;
-                let students = await getAllData(STORES.STUDENTS);
-                const classes = await getAllData(STORES.CLASSES);
-                
-                if (selectedClass) {
-                    students = students.filter(student => student.classId == selectedClass);
-                }
-                
-                let reportHTML = '<h3><i class="fas fa-list"></i> تقرير قائمة الطلاب</h3>';
-                
-                if (selectedClass) {
-                    const classInfo = classes.find(c => c.id == selectedClass);
-                    reportHTML += `<p><strong>الصف:</strong> ${classInfo ? `${classInfo.grade} - ${classInfo.section}` : ''}</p>`;
-                }
-                
-                reportHTML += `<p><strong>عدد الطلاب:</strong> ${students.length}</p>`;
-                reportHTML += '<div class="table-container"><table><thead><tr><th>رقم الطالب</th><th>اسم الطالب</th><th>الصف</th></tr></thead><tbody>';
-                
-                for (const student of students) {
-                    const studentClass = classes.find(c => c.id === student.classId);
-                    const className = studentClass ? `${studentClass.grade} - ${studentClass.section}` : 'غير محدد';
-                    
-                    reportHTML += `<tr><td>${student.studentId}</td><td>${student.name}</td><td>${className}</td></tr>`;
-                }
-                
-                reportHTML += '</tbody></table></div>';
-                
-                document.getElementById('report-output').innerHTML = reportHTML;
-                document.getElementById('report-output').style.display = 'block';
-            } catch (error) {
-                console.error('خطأ في توليد تقرير الطلاب:', error);
-                showAlert('حدث خطأ في توليد التقرير', 'danger');
-            }
-        }
-
-        // توليد تقرير الدرجات
-        async function generateGradesReport() {
-            try {
-                const selectedClass = document.getElementById('report-student-class').value;
-                
-                if (!selectedClass) {
-                    showAlert('يرجى اختيار صف أولاً', 'danger');
-                    return;
-                }
-                
-                const classStudents = await getStudentsByClass(parseInt(selectedClass));
-                const classes = await getAllData(STORES.CLASSES);
-                const classInfo = classes.find(c => c.id == selectedClass);
-                
-                let reportHTML = '<h3><i class="fas fa-chart-line"></i> تقرير الدرجات</h3>';
-                reportHTML += `<p><strong>الصف:</strong> ${classInfo ? `${classInfo.grade} - ${classInfo.section}` : ''}</p>`;
-                reportHTML += `<p><strong>عدد الطلاب:</strong> ${classStudents.length}</p>`;
-                reportHTML += '<div class="table-container"><table><thead><tr><th>اسم الطالب</th><th>اللغة العربية</th><th>الرياضيات</th><th>العلوم</th><th>اللغة الإنجليزية</th><th>التربية الإسلامية</th><th>الاجتماعيات</th><th>المعدل</th></tr></thead><tbody>';
-                
-                for (const student of classStudents) {
-                    const studentGrades = await getStudentGrades(student.id);
-                    
-                    const arabic = studentGrades.find(g => g.subject === 'اللغة العربية');
-                    const math = studentGrades.find(g => g.subject === 'الرياضيات');
-                    const science = studentGrades.find(g => g.subject === 'العلوم');
-                    const english = studentGrades.find(g => g.subject === 'اللغة الإنجليزية');
-                    const islamic = studentGrades.find(g => g.subject === 'التربية الإسلامية');
-                    const social = studentGrades.find(g => g.subject === 'الاجتماعيات');
-                    
-                    const arabicGrade = arabic ? arabic.grade : '-';
-                    const mathGrade = math ? math.grade : '-';
-                    const scienceGrade = science ? science.grade : '-';
-                    const englishGrade = english ? english.grade : '-';
-                    const islamicGrade = islamic ? islamic.grade : '-';
-                    const socialGrade = social ? social.grade : '-';
-                    
-                    // حساب المعدل
-                    let sum = 0;
-                    let count = 0;
-                    
-                    if (arabic) { sum += arabic.grade; count++; }
-                    if (math) { sum += math.grade; count++; }
-                    if (science) { sum += science.grade; count++; }
-                    if (english) { sum += english.grade; count++; }
-                    if (islamic) { sum += islamic.grade; count++; }
-                    if (social) { sum += social.grade; count++; }
-                    
-                    const average = count > 0 ? (sum / count).toFixed(2) : '-';
-                    
-                    reportHTML += `<tr>
-                        <td>${student.name}</td>
-                        <td>${arabicGrade}</td>
-                        <td>${mathGrade}</td>
-                        <td>${scienceGrade}</td>
-                        <td>${englishGrade}</td>
-                        <td>${islamicGrade}</td>
-                        <td>${socialGrade}</td>
-                        <td>${average}</td>
-                    </tr>`;
-                }
-                
-                reportHTML += '</tbody></table></div>';
-                
-                document.getElementById('report-output').innerHTML = reportHTML;
-                document.getElementById('report-output').style.display = 'block';
-            } catch (error) {
-                console.error('خطأ في توليد تقرير الدرجات:', error);
-                showAlert('حدث خطأ في توليد التقرير', 'danger');
-            }
-        }
-
-        // توليد تقرير المعلمين
-        async function generateTeacherReport() {
-            try {
-                const selectedTeacher = document.getElementById('report-teacher').value;
-                let teachers = await getAllData(STORES.TEACHERS);
-                
-                if (selectedTeacher) {
-                    teachers = teachers.filter(teacher => teacher.name === selectedTeacher);
-                }
-                
-                let reportHTML = '<h3><i class="fas fa-users"></i> تقرير المعلمين</h3>';
-                reportHTML += `<p><strong>عدد المعلمين:</strong> ${teachers.length}</p>`;
-                reportHTML += '<div class="table-container"><table><thead><tr><th>اسم المعلم</th><th>رقم المعلم</th><th>التخصص</th><th>الهاتف</th><th>البريد الإلكتروني</th></tr></thead><tbody>';
-                
-                for (const teacher of teachers) {
-                    reportHTML += `<tr>
-                        <td>${teacher.name}</td>
-                        <td>${teacher.teacherId}</td>
-                        <td>${teacher.subject}</td>
-                        <td>${teacher.phone || 'غير متوفر'}</td>
-                        <td>${teacher.email || 'غير متوفر'}</td>
-                    </tr>`;
-                }
-                
-                reportHTML += '</tbody></table></div>';
-                
-                document.getElementById('report-output').innerHTML = reportHTML;
-                document.getElementById('report-output').style.display = 'block';
-            } catch (error) {
-                console.error('خطأ في توليد تقرير المعلمين:', error);
-                showAlert('حدث خطأ في توليد التقرير', 'danger');
-            }
-        }
-
-        // توليد تقرير الصفوف
-        async function generateClassesReport() {
-            try {
-                const classes = await getAllData(STORES.CLASSES);
-                
-                let reportHTML = '<h3><i class="fas fa-school"></i> تقرير الصفوف</h3>';
-                reportHTML += `<p><strong>عدد الصفوف:</strong> ${classes.length}</p>`;
-                reportHTML += '<div class="table-container"><table><thead><tr><th>اسم الصف</th><th>المستوى</th><th>الشعبة</th><th>المعلم المسؤول</th><th>عدد الطلاب</th></tr></thead><tbody>';
-                
-                for (const classItem of classes) {
-                    const students = await getStudentsByClass(classItem.id);
-                    
-                    reportHTML += `<tr>
-                        <td>${classItem.name}</td>
-                        <td>${classItem.grade}</td>
-                        <td>${classItem.section}</td>
-                        <td>${classItem.teacher}</td>
-                        <td>${students.length}</td>
-                    </tr>`;
-                }
-                
-                reportHTML += '</tbody></table></div>';
-                
-                document.getElementById('report-output').innerHTML = reportHTML;
-                document.getElementById('report-output').style.display = 'block';
-            } catch (error) {
-                console.error('خطأ في توليد تقرير الصفوف:', error);
-                showAlert('حدث خطأ في توليد التقرير', 'danger');
-            }
-        }
-
-        // تصدير بيانات الطلاب
-        async function exportStudentsData() {
-            try {
-                const students = await getAllData(STORES.STUDENTS);
-                const classes = await getAllData(STORES.CLASSES);
-                
-                let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
-                csvContent += "رقم الطالب,اسم الطالب,الصف\n";
-                
-                for (const student of students) {
-                    const studentClass = classes.find(c => c.id === student.classId);
-                    const className = studentClass ? `${studentClass.grade} - ${studentClass.section}` : 'غير محدد';
-                    
-                    csvContent += `${student.studentId},${student.name},${className}\n`;
-                }
-                
-                const encodedUri = encodeURI(csvContent);
-                const link = document.createElement("a");
-                link.setAttribute("href", encodedUri);
-                link.setAttribute("download", "بيانات_الطلاب.csv");
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                
-                showAlert('تم تصدير بيانات الطلاب بنجاح!');
-            } catch (error) {
-                console.error('خطأ في تصدير بيانات الطلاب:', error);
-                showAlert('حدث خطأ في تصدير البيانات', 'danger');
-            }
-        }
-
-        // نسخ احتياطي للبيانات
-        async function backupData() {
-            try {
-                const classes = await getAllData(STORES.CLASSES);
-                const students = await getAllData(STORES.STUDENTS);
-                const teachers = await getAllData(STORES.TEACHERS);
-                const grades = await getAllData(STORES.GRADES);
-                
-                const backup = {
-                    classes,
-                    students,
-                    teachers,
-                    grades,
-                    backupDate: new Date().toISOString()
-                };
-                
-                const dataStr = JSON.stringify(backup, null, 2);
-                const dataBlob = new Blob([dataStr], {type: 'application/json'});
-                
-                const url = URL.createObjectURL(dataBlob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = `نسخة_احتياطية_${new Date().toISOString().split('T')[0]}.json`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-                
-                showAlert('تم إنشاء نسخة احتياطية بنجاح!');
-            } catch (error) {
-                console.error('خطأ في إنشاء النسخة الاحتياطية:', error);
-                showAlert('حدث خطأ في إنشاء النسخة الاحتياطية', 'danger');
-            }
-        }
-
-        // وظائف التعديل (يمكن تطويرها لاحقاً)
-        async function editClass(classId) {
-            try {
-                const classItem = await getDataById(STORES.CLASSES, classId);
-                document.getElementById('class-name').value = classItem.name;
-                document.getElementById('class-grade').value = classItem.grade;
-                document.getElementById('class-section').value = classItem.section;
-                document.getElementById('class-teacher').value = classItem.teacher;
-                
-                // تغيير إلى تبويب الإضافة والتحديث
-                document.querySelector('[data-tab="add-class"]').click();
-                
-                // تغيير نص الزر إلى "تحديث"
-                const submitButton = document.querySelector('#class-form button');
-                submitButton.innerHTML = '<i class="fas fa-save"></i>تحديث الصف';
-                submitButton.onclick = async (e) => {
-                    e.preventDefault();
-                    
-                    const updatedClass = {
-                        name: document.getElementById('class-name').value,
-                        grade: document.getElementById('class-grade').value,
-                        section: document.getElementById('class-section').value,
-                        teacher: document.getElementById('class-teacher').value
-                    };
-                    
-                    try {
-                        await updateData(STORES.CLASSES, classId, updatedClass);
-                        await updateClassesTable();
-                        await updateClassSelects();
-                        
-                        // إعادة تعيين النموذج والزر
-                        document.getElementById('class-form').reset();
-                        submitButton.innerHTML = '<i class="fas fa-plus"></i>إضافة الصف';
-                        submitButton.onclick = null;
-                        
-                        showAlert('تم تحديث الصف بنجاح!');
-                    } catch (error) {
-                        console.error('خطأ في تحديث الصف:', error);
-                        showAlert('حدث خطأ في تحديث الصف', 'danger');
-                    }
-                };
-            } catch (error) {
-                console.error('خطأ في تحرير الصف:', error);
-                showAlert('حدث خطأ في تحرير الصف', 'danger');
-            }
-        }
-        
-        async function editStudent(studentId) {
-            alert('وظيفة التعديل قيد التطوير - سيتم إضافتها في نسخة لاحقة');
-        }
-        
-        async function editTeacher(teacherId) {
-            alert('وظيفة التعديل قيد التطوير - سيتم إضافتها في نسخة لاحقة');
-        }
-
-        // إضافة بعض البيانات الافتراضية للاختبار
-        async function addSampleData() {
-            try {
-                // إضافة معلمين عينة
-                const sampleTeachers = [
-                    {
-                        name: 'أحمد محمد',
-                        teacherId: 'T001',
-                        subject: 'اللغة العربية',
-                        phone: '0123456789',
-                        email: 'ahmed@school.edu'
-                    },
-                    {
-                        name: 'فاطمة علي',
-                        teacherId: 'T002',
-                        subject: 'الرياضيات',
-                        phone: '0123456790',
-                        email: 'fatima@school.edu'
-                    },
-                    {
-                        name: 'يوسف أحمد',
-                        teacherId: 'T003',
-                        subject: 'العلوم',
-                        phone: '0123456791',
-                        email: 'youssef@school.edu'
-                    }
-                ];
-                
-                for (const teacher of sampleTeachers) {
-                    await addData(STORES.TEACHERS, teacher);
-                }
-                
-                // إضافة صفوف عينة
-                const sampleClasses = [
-                    {
-                        name: 'الصف السابع - أ',
-                        grade: 'الصف السابع',
-                        section: 'أ',
-                        teacher: 'أحمد محمد'
-                    },
-                    {
-                        name: 'الصف الثامن - ب',
-                        grade: 'الصف الثامن',
-                        section: 'ب',
-                        teacher: 'فاطمة علي'
-                    },
-                    {
-                        name: 'الصف التاسع - ج',
-                        grade: 'الصف التاسع',
-                        section: 'ج',
-                        teacher: 'يوسف أحمد'
-                    }
-                ];
-                
-                for (const classItem of sampleClasses) {
-                    await addData(STORES.CLASSES, classItem);
-                }
-                
-                // إضافة طلاب عينة
-                const sampleStudents = [
-                    {
-                        name: 'محمد عبدالله',
-                        studentId: 'S001',
-                        classId: 1
-                    },
-                    {
-                        name: 'سارة خالد',
-                        studentId: 'S002',
-                        classId: 1
-                    },
-                    {
-                        name: 'يوسف أحمد',
-                        studentId: 'S003',
-                        classId: 2
-                    },
-                    {
-                        name: 'لمى حسن',
-                        studentId: 'S004',
-                        classId: 2
-                    },
-                    {
-                        name: 'عمر محمد',
-                        studentId: 'S005',
-                        classId: 3
-                    }
-                ];
-                
-                for (const student of sampleStudents) {
-                    await addData(STORES.STUDENTS, student);
-                }
-                
-                showAlert('تم إضافة بيانات تجريبية بنجاح!');
-                await loadInitialData();
-            } catch (error) {
-                console.error('خطأ في إضافة البيانات التجريبية:', error);
-            }
-        }
-
-        // إضافة زر لإضافة بيانات تجريبية (لأغراض الاختبار فقط)
-        document.addEventListener('DOMContentLoaded', () => {
-            const addSampleButton = document.createElement('button');
-            addSampleButton.innerHTML = '<i class="fas fa-vial"></i>إضافة بيانات تجريبية';
-            addSampleButton.style.position = 'fixed';
-            addSampleButton.style.bottom = '20px';
-            addSampleButton.style.left = '20px';
-            addSampleButton.style.zIndex = '1000';
-            addSampleButton.className = 'btn-warning';
-            addSampleButton.onclick = addSampleData;
-            document.body.appendChild(addSampleButton);
-        });
-    </script>
 </body>
 </html>
